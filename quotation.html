@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArrowEdge - Project Quotation & Scope Lock Agreement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 210mm;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 120px;
+            font-weight: bold;
+            color: rgba(0,0,0,0.03);
+            pointer-events: none;
+            z-index: 1;
+            white-space: nowrap;
+            letter-spacing: 20px;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 50px;
+        }
+
+        .header {
+            background: #000;
+            color: white;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .website {
+            font-size: 18px;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #000;
+            margin: 30px 0 20px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-info {
+            margin-bottom: 35px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #000;
+        }
+
+        .meta-info p {
+            margin: 8px 0;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .meta-info strong {
+            color: #000;
+            font-weight: 600;
+        }
+
+        .section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subsection-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 3px solid #666;
+        }
+
+        .section-content {
+            margin: 15px 0;
+            color: #2c2c2c;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin: 12px 0;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        ul li {
+            margin: 10px 0;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: #f8f8f8;
+            border: 2px solid #000;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 2px;
+        }
+
+        .pricing-table {
+            width: 100%;
+            margin: 25px 0;
+            border-collapse: collapse;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .pricing-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .pricing-table th {
+            background: #000;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .pricing-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .pricing-table tr:last-child td {
+            border-bottom: 2px solid #000;
+            font-weight: 600;
+        }
+
+        .total-price {
+            font-size: 26px;
+            font-weight: 700;
+            color: #000;
+            text-align: center;
+            margin: 30px 0;
+            padding: 25px;
+            background: #f5f5f5;
+            border: 3px solid #000;
+        }
+
+        .milestone-box {
+            background: #fafafa;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #333;
+        }
+
+        .milestone-box h4 {
+            color: #000;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 50px 0 30px 0;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .signature-box {
+            width: 45%;
+            min-width: 250px;
+        }
+
+        .signature-box h4 {
+            font-size: 15px;
+            margin-bottom: 40px;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .signature-line {
+            border-top: 2px solid #000;
+            margin: 10px 0;
+            padding-top: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2px;
+            margin: 20px 0;
+            border: 2px solid #000;
+        }
+
+        .timeline-item {
+            padding: 15px;
+            background: #f9f9f9;
+            font-size: 14px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            background: #fff;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 5px 12px;
+            margin: 5px 5px 5px 0;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Mobile Responsive Styles */
+        @media screen and (max-width: 768px) {
+            .page {
+                margin: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            .header {
+                padding: 20px 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .website {
+                font-size: 14px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .doc-title {
+                font-size: 22px;
+                line-height: 1.3;
+            }
+
+            .watermark {
+                font-size: 60px;
+                letter-spacing: 10px;
+            }
+
+            .meta-info {
+                padding: 15px;
+                font-size: 14px;
+            }
+
+            .section {
+                margin: 30px 0;
+            }
+
+            .section-title {
+                font-size: 18px;
+                word-break: break-word;
+            }
+
+            .subsection-title {
+                font-size: 16px;
+                padding-left: 10px;
+            }
+
+            .section-content {
+                font-size: 13px;
+            }
+
+            ul {
+                margin: 15px 0 15px 20px;
+            }
+
+            ul li {
+                font-size: 13px;
+                margin: 8px 0;
+            }
+
+            .highlight-box {
+                padding: 15px;
+                margin: 20px 0;
+            }
+
+            .total-price {
+                font-size: 22px;
+                padding: 20px 15px;
+            }
+
+            .pricing-table {
+                font-size: 12px;
+            }
+
+            .pricing-table th,
+            .pricing-table td {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+
+            .timeline-grid {
+                grid-template-columns: 1fr;
+                gap: 1px;
+            }
+
+            .timeline-item {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .timeline-item:nth-child(even) {
+                background: #f0f0f0;
+                font-weight: 500;
+                padding-left: 25px;
+            }
+
+            .tech-badge {
+                font-size: 11px;
+                padding: 4px 10px;
+                margin: 4px 4px 4px 0;
+            }
+
+            .milestone-box {
+                padding: 15px;
+            }
+
+            .milestone-box h4 {
+                font-size: 14px;
+            }
+
+            .signature-section {
+                flex-direction: column;
+                margin: 30px 0 20px 0;
+                gap: 40px;
+            }
+
+            .signature-box {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .signature-box h4 {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .logo {
+                font-size: 32px;
+            }
+
+            .doc-title {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .subsection-title {
+                font-size: 15px;
+            }
+
+            .total-price {
+                font-size: 20px;
+            }
+
+            .watermark {
+                font-size: 40px;
+                letter-spacing: 5px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="watermark">arrow</div>
+        
+        <div class="header">
+            <div class="logo">arrow</div>
+            <div class="website">www.arrowedge.in</div>
+        </div>
+
+        <div class="content">
+            <h1 class="doc-title">PROJECT QUOTATION & SCOPE LOCK AGREEMENT</h1>
+            
+            <div class="meta-info">
+                <p><strong>Date:</strong> December 23, 2025</p>
+                <p><strong>Client Name:</strong> Paatra</p>
+                <p><strong>Project:</strong> Full E-Commerce Platform (Admin + Customer)</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">1. EXECUTIVE SUMMARY</h2>
+                <div class="section-content">
+                    <p>ArrowEdge is pleased to present this comprehensive proposal for the development of a state-of-the-art e-commerce platform tailored specifically for Paatra. This solution represents a significant investment in digital transformation, designed to position your business at the forefront of online retail excellence.</p>
+                    
+                    <p>Our proposed platform combines cutting-edge technology with user-centric design principles to deliver:</p>
+                    <ul>
+                        <li><strong>Strategic Business Value:</strong> A robust foundation for sustainable online growth and market expansion</li>
+                        <li><strong>Operational Excellence:</strong> Streamlined management tools that reduce overhead and increase efficiency</li>
+                        <li><strong>Customer Satisfaction:</strong> An intuitive, conversion-optimized shopping experience that builds loyalty</li>
+                        <li><strong>Future-Ready Architecture:</strong> Scalable infrastructure designed to evolve with your business needs</li>
+                    </ul>
+
+                    <p>This is not simply a website—it's a comprehensive digital commerce ecosystem built to drive measurable business results and sustainable competitive advantage.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">2. COMPREHENSIVE SOLUTION SCOPE</h2>
+                
+                <h3 class="subsection-title">A. ENTERPRISE-GRADE ADMIN PANEL</h3>
+                <div class="section-content">
+                    <p><strong>Customer Relationship Management</strong></p>
+                    <ul>
+                        <li>Complete customer database with advanced filtering and search capabilities</li>
+                        <li>Detailed customer profiles including purchase history, preferences, and behavioral analytics</li>
+                        <li>Integrated support ticket system for efficient customer service management</li>
+                        <li>Customer segmentation tools for targeted marketing initiatives</li>
+                        <li>Export functionality for CRM integration and data analysis</li>
+                    </ul>
+
+                    <p><strong>Advanced Product Management System</strong></p>
+                    <ul>
+                        <li>Intuitive product creation interface with bulk upload capabilities</li>
+                        <li>Multi-level category hierarchy with unlimited depth</li>
+                        <li>Real-time inventory tracking with low-stock alerts and automated notifications</li>
+                        <li>Product variant management (size, color, material, etc.)</li>
+                        <li>Featured products and promotional tagging system</li>
+                        <li>Image optimization and multi-image gallery support</li>
+                        <li>SEO-friendly product URLs and metadata management</li>
+                    </ul>
+
+                    <p><strong>Comprehensive Order & Financial Management</strong></p>
+                    <ul>
+                        <li>Real-time order tracking with status updates and customer notifications</li>
+                        <li>Streamlined order fulfillment workflow management</li>
+                        <li>Sophisticated returns, cancellations, and refund processing</li>
+                        <li>Transaction monitoring with payment gateway reconciliation</li>
+                        <li>Detailed revenue analytics and sales performance dashboards</li>
+                        <li>Tax configuration system compliant with regional requirements</li>
+                        <li>Invoice generation and automated email delivery</li>
+                        <li>Financial reporting tools for business intelligence</li>
+                    </ul>
+
+                    <p><strong>Content Management & System Configuration</strong></p>
+                    <ul>
+                        <li>Dynamic homepage banner management with scheduling capabilities</li>
+                        <li>Promotional campaign creator with discount code generation</li>
+                        <li>Static page editor for About Us, Terms of Service, Privacy Policy, etc.</li>
+                        <li>Built-in blog/announcement system for content marketing</li>
+                        <li>Role-based admin access control for team collaboration</li>
+                        <li>Customizable email templates for all customer communications</li>
+                        <li>Global SEO settings and meta tag management</li>
+                        <li>Analytics integration setup (Google Analytics, Facebook Pixel)</li>
+                    </ul>
+                </div>
+
+                <h3 class="subsection-title">B. CUSTOMER-CENTRIC STOREFRONT EXPERIENCE</h3>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Responsive Design:</strong> Fully optimized mobile-first interface ensuring perfect display across all devices</li>
+                        <li><strong>Intelligent Search:</strong> Advanced product search with filters, sorting, and autocomplete suggestions</li>
+                        <li><strong>Product Discovery:</strong> Intuitive category browsing with breadcrumb navigation</li>
+                        <li><strong>Rich Product Pages:</strong> High-resolution image galleries, detailed descriptions, specifications, and customer reviews</li>
+                        <li><strong>Shopping Cart:</strong> Persistent cart functionality with real-time price calculations</li>
+                        <li><strong>Wishlist Feature:</strong> Save items for later with easy access across sessions</li>
+                        <li><strong>Flexible Checkout:</strong> Guest checkout option and streamlined registered user flow</li>
+                        <li><strong>Secure Payments:</strong> Multiple payment gateway integration (Cards, UPI, Net Banking, Wallets) plus Cash on Delivery</li>
+                        <li><strong>User Accounts:</strong> Personal dashboard with order history, saved addresses, and profile management</li>
+                        <li><strong>Order Tracking:</strong> Real-time shipment tracking with email and SMS notifications</li>
+                        <li><strong>Review System:</strong> Customer product reviews and ratings with moderation controls</li>
+                        <li><strong>Documentation:</strong> Automated invoice generation and download functionality</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">3. TECHNOLOGY STACK & ARCHITECTURE</h2>
+                
+                <h3 class="subsection-title">Enterprise-Grade Technology Foundation</h3>
+                <div class="section-content">
+                    <p><strong>Frontend Technology:</strong></p>
+                    <div>
+                        <span class="tech-badge">Next.js 14</span>
+                        <span class="tech-badge">React 18</span>
+                        <span class="tech-badge">Tailwind CSS</span>
+                        <span class="tech-badge">TypeScript</span>
+                    </div>
+                    <p style="margin-top: 10px;">Delivering lightning-fast performance with server-side rendering and optimal SEO capabilities.</p>
+
+                    <p style="margin-top: 20px;"><strong>Backend Infrastructure:</strong></p>
+                    <div>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">Express.js</span>
+                        <span class="tech-badge">RESTful API</span>
+                        <span class="tech-badge">JWT Authentication</span>
+                    </div>
+                    <p style="margin-top: 10px;">Scalable, secure, and maintainable server architecture with industry-standard authentication.</p>
+
+                    <p style="margin-top: 20px;"><strong>Database Solution:</strong></p>
+                    <div>
+                        <span class="tech-badge">MongoDB</span>
+                        <span class="tech-badge">Mongoose ODM</span>
+                        <span class="tech-badge">Database Indexing</span>
+                    </div>
+                    <p style="margin-top: 10px;">High-performance NoSQL database optimized for e-commerce data structures.</p>
+
+                    <p style="margin-top: 20px;"><strong>Cloud Infrastructure:</strong></p>
+                    <div>
+                        <span class="tech-badge">AWS / Azure</span>
+                        <span class="tech-badge">CDN Integration</span>
+                        <span class="tech-badge">Auto-scaling</span>
+                    </div>
+                    <p style="margin-top: 10px;">Enterprise-grade hosting with 99.9% uptime guarantee and global content delivery.</p>
+                </div>
+
+                <h3 class="subsection-title">Security & Performance Excellence</h3>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>SSL/TLS Encryption:</strong> Bank-grade security for all data transmission</li>
+                        <li><strong>PCI DSS Compliance:</strong> Payment Card Industry security standards adherence</li>
+                        <li><strong>Secure Authentication:</strong> JWT-based token system with refresh token rotation</li>
+                        <li><strong>Data Protection:</strong> Encrypted password storage and sensitive data handling</li>
+                        <li><strong>DDoS Protection:</strong> Advanced threat detection and mitigation</li>
+                        <li><strong>Performance Optimization:</strong> Image compression, lazy loading, and caching strategies</li>
+                        <li><strong>Code Quality:</strong> Following industry best practices and security standards</li>
+                        <li><strong>Backup Systems:</strong> Automated daily backups with disaster recovery protocols</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">4. PROJECT TIMELINE & METHODOLOGY</h2>
+                
+                <div class="highlight-box">
+                    <p style="font-size: 16px; font-weight: 600; color: #000; margin-bottom: 15px;">Total Project Duration: 40–50 Business Days</p>
+                    <p style="font-size: 13px; color: #555;">This timeline reflects a thorough, quality-focused development approach ensuring every detail meets enterprise standards.</p>
+                </div>
+
+                <div class="timeline-grid">
+                    <div class="timeline-item">Phase 1: Discovery & Design</div>
+                    <div class="timeline-item">10–12 Days</div>
+                    
+                    <div class="timeline-item">Requirements gathering and documentation</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">User experience research and planning</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Wireframing and information architecture</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">High-fidelity UI design and prototyping</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Design review and approval</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item" style="background: #000; color: white;">Phase 2: Development</div>
+                    <div class="timeline-item" style="background: #000; color: white;">22–28 Days</div>
+                    
+                    <div class="timeline-item">Database architecture and API development</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Admin panel frontend and backend integration</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Customer storefront development</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Payment gateway integration</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Feature implementation and optimization</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Phase 3: Quality Assurance & Launch</div>
+                    <div class="timeline-item">8–10 Days</div>
+                    
+                    <div class="timeline-item">Comprehensive functionality testing</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Security audit and performance testing</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Cross-browser and device compatibility testing</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Bug fixes and refinements</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Deployment and go-live</div>
+                    <div class="timeline-item"></div>
+                    
+                    <div class="timeline-item">Admin training and documentation handover</div>
+                    <div class="timeline-item"></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">5. INVESTMENT & COMMERCIALS</h2>
+                
+                <div class="total-price">
+                    Total Investment: ₹1,70,000
+                    <div style="font-size: 14px; font-weight: 400; margin-top: 10px; color: #555;">
+                        (One Lakh Seventy Thousand Only)
+                    </div>
+                </div>
+
+                <div class="pricing-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th style="text-align: right;">Investment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>UI/UX Design & Prototyping</strong><br><span style="font-size: 12px; color: #666;">Complete design system, wireframes, and interactive prototypes</span></td>
+                                <td style="text-align: right; font-weight: 600;">₹30,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Full Stack Development</strong><br><span style="font-size: 12px; color: #666;">Frontend + Backend development, API integration, database setup</span></td>
+                                <td style="text-align: right; font-weight: 600;">₹1,40,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quality Assurance, Deployment & Training</strong><br><span style="font-size: 12px; color: #666;">Comprehensive testing, cloud deployment, admin training sessions</span></td>
+                                <td style="text-align: right; font-weight: 600; color: #28a745;">COMPLIMENTARY</td>
+                            </tr>
+                            <tr style="background: #f5f5f5;">
+                                <td style="font-size: 16px;"><strong>TOTAL PROJECT INVESTMENT</strong></td>
+                                <td style="text-align: right; font-size: 18px; color: #000;">₹1,70,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="background: #fff3cd; padding: 20px; margin: 25px 0; border-left: 4px solid #ffc107; font-size: 13px; color: #333;">
+                    <strong>Note:</strong> Domain registration, hosting services, SSL certificates, and third-party service costs (payment gateways, SMS services, etc.) are billed separately at actual costs. We provide transparent billing with no hidden charges.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">6. PAYMENT MILESTONES</h2>
+                
+                <div class="milestone-box">
+                    <h4>Milestone 1: Project Initiation (40%)</h4>
+                    <p style="font-size: 18px; font-weight: 700; color: #000; margin: 10px 0;">₹68,000</p>
+                    <p style="font-size: 13px; color: #555;">Payable upon agreement signing to commence project planning and design phase. This ensures dedicated resource allocation and project kickoff.</p>
+                </div>
+
+                <div class="milestone-box">
+                    <h4>Milestone 2: Development Completion (30%)</h4>
+                    <p style="font-size: 18px; font-weight: 700; color: #000; margin: 10px 0;">₹51,000</p>
+                    <p style="font-size: 13px; color: #555;">Payable upon UI/UX approval and 50% development completion. This milestone confirms design satisfaction and development progress.</p>
+                </div>
+
+                <div class="milestone-box">
+                    <h4>Milestone 3: Final Delivery (30%)</h4>
+                    <p style="font-size: 18px; font-weight: 700; color: #000; margin: 10px 0;">₹51,000</p>
+                    <p style="font-size: 13px; color: #555;">Payable post-testing and prior to final handover. This ensures complete satisfaction before project closure and source code transfer.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">7. COMPREHENSIVE DELIVERABLES</h2>
+                
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Production-Ready Platform:</strong> Fully functional, tested, and deployed e-commerce solution</li>
+                        <li><strong>Admin Dashboard:</strong> Complete management interface with all specified features</li>
+                        <li><strong>Customer Website:</strong> Responsive, conversion-optimized storefront</li>
+                        <li><strong>Mobile Optimization:</strong> Native-like experience across all mobile devices</li>
+                        <li><strong>Payment Integration:</strong> Configured and tested payment gateway(s)</li>
+                        <li><strong>Source Code:</strong> Complete, well-documented codebase with ownership rights</li>
+                        <li><strong>Technical Documentation:</strong> API documentation, database schema, and deployment guides</li>
+                        <li><strong>User Manuals:</strong> Comprehensive admin training materials and user guides</li>
+                        <li><strong>Admin Training:</strong> Live training session(s) for platform management</li>
+                        <li><strong>Post-Launch Support:</strong> 30 days of complimentary technical support and bug fixes</li>
+                        <li><strong>Performance Reports:</strong> Initial analytics setup and baseline performance metrics</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">8. TERMS & CONDITIONS</h2>
+                
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Scope Definition:</strong> Project scope is strictly limited to features and functionalities defined in this document. Any additional requirements will be evaluated and quoted separately.</li>
+                        <li><strong>Change Requests:</strong> Modifications to approved designs or features after development commencement will be billed at ₹2,500 per hour.</li>
+                        <li><strong>Client Responsibilities:</strong> Client shall provide all necessary content, branding assets, logos, product information, and images in agreed formats within specified timelines.</li>
+                        <li><strong>Payment Terms:</strong> All payments are due as per the milestone schedule. Delays in payment may result in project timeline extension.</li>
+                        <li><strong>Advance Payment:</strong> The initial 40% advance payment is non-refundable once project work has commenced and resources have been allocated.</li>
+                        <li><strong>Third-Party Services:</strong> Costs for third-party services (payment gateways, SMS providers, email services) are not included and will be billed at actuals.</li>
+                        <li><strong>Intellectual Property:</strong> Upon final payment clearance, complete source code ownership transfers to the client. ArrowEdge retains the right to showcase the project in our portfolio.</li>
+                        <li><strong>Support Period:</strong> 30 days of complimentary post-launch support covers bug fixes and technical assistance. Extended support can be arranged under separate agreement.</li>
+                        <li><strong>Confidentiality:</strong> Both parties agree to maintain confidentiality of all proprietary and business information shared during the project.</li>
+                        <li><strong>Timeline Dependencies:</strong> Project timeline assumes timely feedback and approvals from client. Delays in client responses will adjust delivery dates accordingly.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">9. APPROVAL & ACCEPTANCE</h2>
+                
+                <div class="section-content">
+                    <p>By signing this document, the client acknowledges that they have read, understood, and agree to all terms, scope, pricing, timeline, and conditions mentioned in this Project Quotation & Scope Lock Agreement. This agreement represents the complete understanding between ArrowEdge and Paatra regarding the proposed e-commerce platform development.</p>
+                </div>
+
+                <div class="signature-section">
+                    <div class="signature-box">
+                        <h4>For ArrowEdge</h4>
+                        <div style="height: 60px;"></div>
+                        <div class="signature-line">Shadab – Founder & Technical Director</div>
+                        <div class="signature-line">Date: ___________________</div>
+                    </div>
+                    
+                    <div class="signature-box">
+                        <h4>For Client (Paatra)</h4>
+                        <div style="height: 60px;"></div>
+                        <div class="signature-line">Authorized Signatory</div>
+                        <div class="signature-line">Date: ___________________</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px; padding-top: 30px; border-top: 2px solid #e0e0e0; color: #666; font-size: 13px;">
+                <p style="font-weight: 600; color: #000; margin-bottom: 10px;">ArrowEdge</p>
+                <p>www.arrowedge.in | contact@arrowedge.in</p>
+                <p style="margin-top: 15px;">Building Digital Excellence, One Project at a Time</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
